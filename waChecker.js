@@ -129,7 +129,14 @@ async function checkProxyHealth(dispatcher) {
   }
 }
 
-function safeJson(text) { try { return JSON.parse(text || '{}'); } catch (_) { return {}; } }
+function safeJson(text) {
+  try {
+    const parsed = JSON.parse(text || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
 function num(v) { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; }
 
 function toShortTimer(seconds) {
